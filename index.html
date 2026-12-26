@@ -86,13 +86,29 @@
       display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
     }
     .avatar {
-      width: 54px; height: 54px; border-radius: 16px;
-      background: linear-gradient(135deg, #165944, #092B21);
+      width: 56px; height: 56px; border-radius: 99px;
+      background: #0B0D10;
       border: 2px solid var(--gold-bright);
-      display: flex; align-items: center; justify-content: center;
-      font-family: "Bricolage Grotesque", sans-serif;
-      font-weight: 800; font-size: 20px; color: var(--gold-bright);
+      overflow: hidden;
       flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Real Photo Gallery Strip */
+    .gal-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px;
+    }
+    .gal-card {
+      position: relative; border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--line); background: #0B211A; height: 145px;
+    }
+    .gal-card.wide { grid-column: 1 / -1; height: 165px; }
+    .gal-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gal-cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to top, rgba(7,28,22,0.88), transparent);
+      color: #fff; font-size: 11px; font-weight: 600; padding: 14px 10px 7px;
     }
     .brand-txt strong { display: block; font-size: 17px; color: #fff; line-height: 1.15; }
     .brand-txt span { display: block; font-size: 12px; color: var(--gold-bright); font-weight: 600; margin-top: 2px; }
@@ -343,7 +359,7 @@
     <!-- HERO & LINK-IN-BIO UTAMA -->
     <section class="hero">
       <div class="brand-row">
-        <div class="avatar">AJ</div>
+        <div class="avatar"><img src="assets/logo_aljannah.png" alt="Logo Aljannah Tour" /></div>
         <div class="brand-txt">
           <strong>Aljannah Tour &amp; Travel</strong>
           <span>Umrah Hemat Istimewa · Start Lampung</span>
@@ -422,6 +438,29 @@
       <div class="quote-box">
         “Pelayanan bukan cuma amanah tapi pakai hati, kerasa tulusnya owner mendampingi jamaah.”
         <span>— Kesan Jamaah Keberangkatan Aljannah Tour</span>
+      </div>
+
+      <div class="gal-grid">
+        <div class="gal-card wide">
+          <img src="assets/foto_03_rombongan_bandara.png" style="object-position: center 42%;" alt="Pelepasan Jamaah Start Bandara Radin Inten II Lampung" />
+          <div class="gal-cap">Pelepasan hangat rombongan start Bandara Radin Inten II Lampung</div>
+        </div>
+        <div class="gal-card">
+          <img src="assets/foto_01_owner_kabah.png" style="object-position: center 22%;" alt="Owner di depan Ka'bah" />
+          <div class="gal-cap">Didampingi langsung di Tanah Suci</div>
+        </div>
+        <div class="gal-card">
+          <img src="assets/foto_04_jamaah_lansia.png" style="object-position: center 18%;" alt="Pendampingan Jamaah Lansia" />
+          <div class="gal-cap">Ramah &amp; sigap dampingi jamaah lansia</div>
+        </div>
+        <div class="gal-card">
+          <img src="assets/foto_05_owner_kantor_sertifikat.png" style="object-position: center 14%;" alt="Kantor Aljannah Tour Kedamaian" />
+          <div class="gal-cap">Kantor resmi di Kedamaian, Bandar Lampung</div>
+        </div>
+        <div class="gal-card">
+          <img src="assets/foto_07_jamaah_jeddah_seragam.png" style="object-position: center 25%;" alt="Jamaah berseragam Aljannah Tour" />
+          <div class="gal-cap">Rombongan berseragam resmi &amp; tertib</div>
+        </div>
       </div>
     </section>
 
