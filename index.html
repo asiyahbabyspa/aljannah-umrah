@@ -188,6 +188,39 @@
     }
     .quote-box span { display: block; font-size: 11px; color: #2D6654; margin-top: 4px; font-weight: 600; }
 
+    /* Poster Carousel & Lightbox */
+    .poster-strip {
+      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px;
+      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    }
+    .poster-strip::-webkit-scrollbar { height: 5px; }
+    .poster-strip::-webkit-scrollbar-thumb { background: #C8C1AE; border-radius: 99px; }
+    .poster-tile {
+      flex: 0 0 215px; scroll-snap-align: start;
+      border-radius: 13px; overflow: hidden; border: 1.5px solid var(--line);
+      background: #08231B; box-shadow: 0 6px 16px rgba(9,46,36,0.1);
+      cursor: pointer; transition: transform 0.15s ease;
+    }
+    .poster-tile:active { transform: scale(0.98); }
+    .poster-tile img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+    .poster-cap {
+      background: #FFFFFF; padding: 7px 9px; font-size: 11px; font-weight: 700;
+      color: var(--emerald-deep); display: flex; justify-content: space-between; align-items: center;
+    }
+    .poster-cap span { font-size: 10px; color: var(--emerald-mid); font-weight: 800; }
+
+    .lb {
+      position: fixed; inset: 0; z-index: 120; background: rgba(6, 22, 17, 0.9);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .lb.open { display: flex; }
+    .lb-in { max-width: 440px; width: 100%; text-align: center; }
+    .lb-in img { width: 100%; border-radius: 14px; border: 2px solid var(--gold-bright); box-shadow: 0 14px 36px rgba(0,0,0,0.45); display: block; }
+    .lb-close {
+      margin-top: 10px; background: var(--gold-bright); color: #082219; border: 0;
+      border-radius: 99px; padding: 9px 22px; font: inherit; font-weight: 800; font-size: 12.5px; cursor: pointer;
+    }
+
     /* Paket Cards */
     .pkg-list { display: grid; gap: 10px; }
     .pkg {
@@ -464,6 +497,36 @@
       </div>
     </section>
 
+    <!-- POSTER TERBARU (SWIPE & TAP ZOOM) -->
+    <section class="card" id="poster-terbaru">
+      <div class="card-kicker">Brosur &amp; Poster Terbaru · Start Lampung</div>
+      <h2>Info Paket, Akad &amp; Visit Kantor</h2>
+      <p class="sub">Geser ke samping dan ketuk poster untuk memperbesar gambar.</p>
+
+      <div class="poster-strip">
+        <div class="poster-tile" onclick="bukaPoster('assets/posters/poster_januari_315jt.jpg', 'Paket Umrah Januari 2027 · Rp31,5 Jt')">
+          <img src="assets/posters/poster_januari_315jt.jpg" alt="Poster Umrah Januari 2027 Rp31,5 Jt" loading="lazy" />
+          <div class="poster-cap">Januari 2027 · 31,5 Jt <span>Perbesar</span></div>
+        </div>
+        <div class="poster-tile" onclick="bukaPoster('assets/posters/poster_visit_kantor.jpg', 'Silaturahmi & Visit Kantor Kedamaian')">
+          <img src="assets/posters/poster_visit_kantor.jpg" alt="Poster Visit Kantor Kedamaian" loading="lazy" />
+          <div class="poster-cap">Visit Kantor &amp; 3 Paket <span>Perbesar</span></div>
+        </div>
+        <div class="poster-tile" onclick="bukaPoster('assets/posters/poster_5_pasti_akad.jpg', '5 Hal Wajib Dicek Sebelum DP Umrah')">
+          <img src="assets/posters/poster_5_pasti_akad.jpg" alt="Poster 5 Pasti Akad Umrah" loading="lazy" />
+          <div class="poster-cap">5 Cek Pasti Akad <span>Perbesar</span></div>
+        </div>
+        <div class="poster-tile" onclick="bukaPoster('assets/posters/poster_ramah_lansia.jpg', '4 Hal Wajib Umrah Bawa Orang Tua')">
+          <img src="assets/posters/poster_ramah_lansia.jpg" alt="Poster Checklist Ramah Lansia" loading="lazy" />
+          <div class="poster-cap">Checklist Ramah Lansia <span>Perbesar</span></div>
+        </div>
+        <div class="poster-tile" onclick="bukaPoster('assets/posters/poster_start_lampung.jpg', 'Pelepasan Rombongan Start Lampung')">
+          <img src="assets/posters/poster_start_lampung.jpg" alt="Poster Bukti Start Lampung" loading="lazy" />
+          <div class="poster-cap">Start Bandara Lampung <span>Perbesar</span></div>
+        </div>
+      </div>
+    </section>
+
     <!-- 3 PAKET RESMI START LAMPUNG -->
     <section class="card" id="paket-umrah">
       <div class="card-kicker">Pilihan Paket Start Lampung</div>
@@ -665,6 +728,13 @@
     </footer>
   </main>
 
+  <div id="lb" class="lb" onclick="tutupPoster()">
+    <div class="lb-in" onclick="event.stopPropagation()">
+      <img id="lbImg" src="" alt="Poster Aljannah Tour" />
+      <button type="button" class="lb-close" onclick="tutupPoster()">Tutup Poster ✕</button>
+    </div>
+  </div>
+
   <div id="toast" class="toast">Berhasil disalin</div>
 
   <script>
@@ -708,6 +778,17 @@
         b.classList.toggle("active", match);
         if (match) state[field] = val;
       });
+    }
+
+    function bukaPoster(src, alt) {
+      const lb = document.getElementById("lb");
+      const img = document.getElementById("lbImg");
+      img.src = src;
+      img.alt = alt || "Poster Aljannah Tour";
+      lb.classList.add("open");
+    }
+    function tutupPoster() {
+      document.getElementById("lb").classList.remove("open");
     }
 
     function pilihPaket(namaPaket) {
