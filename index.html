@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aljannah Tour &amp; Travel — Umrah Hemat Istimewa Start Lampung</title>
+  <meta name="description" content="Umrah pertama kali nyaman &amp; istimewa sesuai akad, start Lampung. Didampingi langsung Owner Bpk. Suyanto &amp; Ibu Hj. Elistin, S.Pd. Mulai Rp31,5 juta." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-deep: #092E24;
+      --emerald: #0F4C3A;
+      --emerald-mid: #166B52;
+      --emerald-soft: #E9F6F0;
+      --gold: #C89B3C;
+      --gold-bright: #EAB853;
+      --gold-soft: #FCF5E5;
+      --ivory: #FAF8F3;
+      --surface: #FFFFFF;
+      --ink: #122620;
+      --muted: #566963;
+      --line: #E3DFD3;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: linear-gradient(180deg, #EFECE2 0%, #F7F5EE 30%, #EFECE2 100%);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4, .disp {
+      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      letter-spacing: -0.015em;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Follow-up Context Banner (Auto-shown if ?src=FU... or ?mode=fu) */
+    .fu-banner {
+      display: none;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      color: #5D3C06;
+    }
+    .fu-banner.show { display: block; }
+    .fu-banner strong { color: #3E2702; display: block; margin-bottom: 2px; }
+
+    /* Hero Card */
+    .hero {
+      background: radial-gradient(circle at top right, #18664E 0%, #0D3D2F 48%, #07241C 100%);
+      color: #F9F6EE;
+      border-radius: 22px;
+      padding: 24px 20px 20px;
+      border: 1.5px solid rgba(234, 184, 83, 0.45);
+      box-shadow: 0 14px 32px rgba(9, 46, 36, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 190px; height: 190px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(234,184,83,0.18), transparent 70%);
+      top: -60px; right: -50px;
+      pointer-events: none;
+    }
+    .brand-row {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+    }
+    .avatar {
+      width: 54px; height: 54px; border-radius: 16px;
+      background: linear-gradient(135deg, #165944, #092B21);
+      border: 2px solid var(--gold-bright);
+      display: flex; align-items: center; justify-content: center;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800; font-size: 20px; color: var(--gold-bright);
+      flex-shrink: 0;
+    }
+    .brand-txt strong { display: block; font-size: 17px; color: #fff; line-height: 1.15; }
+    .brand-txt span { display: block; font-size: 12px; color: var(--gold-bright); font-weight: 600; margin-top: 2px; }
+    .brand-txt small { display: block; font-size: 11px; color: #C5DBD2; margin-top: 1px; }
+
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(234, 184, 83, 0.16);
+      border: 1px solid rgba(234, 184, 83, 0.45);
+      color: var(--gold-bright);
+      font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 99px; margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 22px; line-height: 1.22; color: #FFFFFF; margin-bottom: 8px; }
+    .hero h1 em { font-style: normal; color: var(--gold-bright); }
+    .hero p.lead { font-size: 13px; color: #DCEBE4; line-height: 1.5; margin-bottom: 16px; }
+
+    /* Quick Bio Links */
+    .quick-links { display: grid; gap: 8px; }
+    .q-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border-radius: 12px;
+      font-weight: 700; font-size: 13.5px; cursor: pointer; border: 0;
+      transition: transform 0.15s ease, filter 0.15s ease;
+      text-align: left; width: 100%; font-family: inherit;
+    }
+    .q-btn:active { transform: scale(0.985); }
+    .q-btn.primary {
+      background: linear-gradient(135deg, #F0BF5A 0%, #D49C2E 100%);
+      color: #0B261E;
+      box-shadow: 0 6px 18px rgba(234, 184, 83, 0.28);
+    }
+    .q-btn.glass {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+    .q-btn small { display: block; font-size: 11px; font-weight: 500; opacity: 0.85; margin-top: 1px; }
+    .q-arrow { font-size: 16px; opacity: 0.85; flex-shrink: 0; }
+
+    /* Card Wrapper */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: 0 4px 16px rgba(15, 42, 34, 0.05);
+    }
+    .card-kicker {
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--emerald-mid); margin-bottom: 4px;
+    }
+    .card h2 { font-size: 18px; color: var(--emerald-deep); line-height: 1.25; margin-bottom: 6px; }
+    .card p.sub { font-size: 12.6px; color: var(--muted); margin-bottom: 12px; }
+
+    /* Value Grid */
+    .val-list { display: grid; gap: 10px; }
+    .val-item {
+      display: grid; grid-template-columns: 36px 1fr; gap: 10px; align-items: start;
+      background: var(--ivory); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px;
+    }
+    .val-ico {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--emerald-soft); color: var(--emerald);
+      display: flex; align-items: center; justify-content: center; font-size: 17px;
+    }
+    .val-item strong { display: block; font-size: 13.4px; color: var(--emerald-deep); margin-bottom: 2px; }
+    .val-item p { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    .quote-box {
+      margin-top: 11px;
+      background: var(--emerald-soft);
+      border-left: 3.5px solid var(--emerald-mid);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px; color: #0B3A2C;
+    }
+    .quote-box span { display: block; font-size: 11px; color: #2D6654; margin-top: 4px; font-weight: 600; }
+
+    /* Paket Cards */
+    .pkg-list { display: grid; gap: 10px; }
+    .pkg {
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      background: #FFFFFF;
+      position: relative;
+    }
+    .pkg.featured {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, #FFFDF7 0%, #FFFFFF 45%);
+    }
+    .pkg-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px;
+    }
+    .pkg-badge {
+      display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.05em; padding: 2px 8px; border-radius: 99px;
+      background: var(--emerald-soft); color: var(--emerald); margin-bottom: 4px;
+    }
+    .pkg.featured .pkg-badge { background: var(--gold-soft); color: #8A5A00; }
+    .pkg h3 { font-size: 15px; color: var(--emerald-deep); }
+    .pkg-price { text-align: right; flex-shrink: 0; }
+    .pkg-price strong {
+      display: block; font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 18px; color: var(--emerald); line-height: 1.1;
+    }
+    .pkg-price span { font-size: 10.5px; color: var(--muted); }
+    .pkg-specs {
+      display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0 10px;
+    }
+    .spec-chip {
+      font-size: 11px; background: var(--ivory); border: 1px solid var(--line);
+      padding: 3px 8px; border-radius: 8px; color: var(--ink); font-weight: 500;
+    }
+    .pkg-cta {
+      width: 100%; border: 1.5px solid var(--emerald); background: #fff; color: var(--emerald);
+      border-radius: 10px; padding: 9px 12px; font: inherit; font-weight: 700; font-size: 12.6px;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .pkg.featured .pkg-cta { background: var(--emerald); color: #fff; }
+    .pkg-cta:hover { filter: brightness(1.04); }
+
+    /* Form Qualified Question */
+    .form-card {
+      border: 2px solid var(--emerald);
+      background: #FFFFFF;
+    }
+    .q-group { margin-bottom: 13px; }
+    .q-label {
+      display: block; font-weight: 700; font-size: 12.8px; color: var(--emerald-deep); margin-bottom: 6px;
+    }
+    .q-label span { color: #B91C1C; }
+    .q-hint { font-size: 11px; color: var(--muted); font-weight: 400; display: block; margin-top: 1px; }
+    .inp {
+      width: 100%; padding: 10px 12px; border: 1.4px solid #D3DDD7; border-radius: 10px;
+      font: inherit; font-size: 13.2px; color: var(--ink); background: #FCFDFC;
+      outline: none; transition: border-color 0.15s;
+    }
+    .inp:focus { border-color: var(--emerald); background: #fff; }
+    .inp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* Pill Radio Selector */
+    .pill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .pill-grid.one { grid-template-columns: 1fr; }
+    .opt-btn {
+      border: 1.4px solid #D4DDD8; background: #FAFBF9; color: var(--ink);
+      border-radius: 10px; padding: 9px 10px; font: inherit; font-size: 12.2px; font-weight: 600;
+      text-align: left; cursor: pointer; transition: all 0.15s ease; line-height: 1.3;
+    }
+    .opt-btn small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 500; margin-top: 1px; }
+    .opt-btn.active {
+      border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald-deep);
+      box-shadow: 0 0 0 2px rgba(15, 76, 58, 0.12);
+    }
+
+    .submit-btn {
+      width: 100%; padding: 13px 16px; border: 0; border-radius: 12px;
+      background: linear-gradient(135deg, #16795A 0%, #0D4B38 100%);
+      color: #FFFFFF; font: inherit; font-weight: 700; font-size: 14px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 8px 20px rgba(15, 76, 58, 0.24);
+    }
+    .submit-btn:active { transform: scale(0.99); }
+    .sub-actions {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;
+    }
+    .sec-btn {
+      padding: 9px 10px; border: 1.2px solid var(--line); background: var(--ivory);
+      color: var(--emerald-deep); border-radius: 10px; font: inherit; font-size: 11.8px; font-weight: 700;
+      cursor: pointer; text-align: center;
+    }
+    .form-err {
+      display: none; background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B;
+      border-radius: 9px; padding: 8px 11px; font-size: 12px; margin-bottom: 10px;
+    }
+    .form-err.show { display: block; }
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: var(--emerald-deep); color: #fff; padding: 10px 16px; border-radius: 99px;
+      font-size: 12.2px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+
+    /* 5 Pasti Akad & FAQ */
+    .akad-list { display: grid; gap: 6px; margin-top: 6px; }
+    .akad-row {
+      display: flex; gap: 8px; align-items: flex-start;
+      font-size: 12.2px; color: var(--ink);
+      background: var(--ivory); padding: 8px 10px; border-radius: 9px;
+    }
+    .akad-num {
+      width: 20px; height: 20px; border-radius: 99px; background: var(--gold); color: #fff;
+      font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+
+    details.faq {
+      border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+      background: var(--ivory); margin-bottom: 7px;
+    }
+    details.faq summary {
+      font-weight: 700; font-size: 12.6px; color: var(--emerald-deep); cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    details.faq summary::after { content: "+"; font-size: 16px; color: var(--emerald-mid); font-weight: 800; }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.48; }
+
+    /* Office Box */
+    .office-box {
+      background: linear-gradient(135deg, #0D3D2F, #08271E);
+      color: #F4F1E8; border-radius: var(--radius); padding: 16px;
+      border: 1px solid rgba(234, 184, 83, 0.4);
+    }
+    .office-box strong { color: var(--gold-bright); font-size: 14.5px; display: block; margin-bottom: 4px; }
+    .office-box p { font-size: 12.2px; color: #D5E6DF; line-height: 1.48; margin-bottom: 10px; }
+    .office-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .office-btn {
+      padding: 9px 10px; border-radius: 10px; text-align: center; font-weight: 700; font-size: 12px;
+      cursor: pointer; border: 0; font-family: inherit;
+    }
+    .office-btn.gold { background: var(--gold-bright); color: #0A251D; }
+    .office-btn.line { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.28); color: #fff; }
+
+    .site-foot {
+      text-align: center; font-size: 11px; color: var(--muted); padding-top: 4px;
+    }
+    .src-badge {
+      display: inline-block; margin-top: 6px; font-size: 10px;
+      background: #E6ECE8; color: #39554A; padding: 2px 8px; border-radius: 99px;
+    }
+
+    @media (max-width: 400px) {
+      .inp-grid, .pill-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <!-- Banner Khusus Follow-Up (muncul otomatis bila URL mengandung ?src=FU... atau ?mode=fu) -->
+    <div id="fuBanner" class="fu-banner">
+      <strong>Assalamu’alaikum, terima kasih sudah menghubungi Aljannah Tour</strong>
+      Silakan cek ringkasan paket di bawah dan isi 4 pilihan singkat (20 detik) agar tim kami bisa menyiapkan rincian akad, jadwal, atau jadwal silaturahmi ke kantor Kedamaian sesuai kebutuhan keluarga.
+    </div>
+
+    <!-- HERO & LINK-IN-BIO UTAMA -->
+    <section class="hero">
+      <div class="brand-row">
+        <div class="avatar">AJ</div>
+        <div class="brand-txt">
+          <strong>Aljannah Tour &amp; Travel</strong>
+          <span>Umrah Hemat Istimewa · Start Lampung</span>
+          <small>@aljannahtour · Kedamaian, Bandar Lampung</small>
+        </div>
+      </div>
+
+      <span class="hero-pill">✦ Didampingi Langsung Owner · Sesuai Akad</span>
+      <h1>Umrah Pertama Kali <em>Tenang &amp; Istimewa</em>, Start Lampung</h1>
+      <p class="lead">
+        Mulai <b>Rp31,5 juta</b> terbang dari Lampung (Emirates / Saudia), hotel dekat masjid, bonus kuliner Al Romansiah &amp; Albaik, didampingi tulus langsung oleh Owner <b>Bpk. Suyanto &amp; Ibu Hj. Elistin, S.Pd</b>.
+      </p>
+
+      <div class="quick-links">
+        <a href="#form-konsultasi" class="q-btn primary">
+          <div>
+            Isi Form Konsultasi Cepat (20 Detik)
+            <small>Pilih rencana berangkat / visit kantor → langsung tersambung WA Admin</small>
+          </div>
+          <span class="q-arrow">→</span>
+        </a>
+        <a href="#paket-umrah" class="q-btn glass">
+          <div>
+            Lihat 3 Paket Resmi Start Lampung
+            <small>Januari 2027 · Awal Ramadhan · Libur Sekolah + Thaif</small>
+          </div>
+          <span class="q-arrow">↓</span>
+        </a>
+        <button type="button" class="q-btn glass" onclick="pilihVisitKantor()">
+          <div>
+            Jadwalkan Visit Kantor Kedamaian
+            <small>Silaturahmi &amp; tanya langsung di kantor Bandar Lampung</small>
+          </div>
+          <span class="q-arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VALUE UTAMA ALJANNAH TOUR -->
+    <section class="card" id="kenapa-aljannah">
+      <div class="card-kicker">Kenapa Jamaah Memilih Aljannah Tour</div>
+      <h2>Pelayanan Amanah, Nyaman untuk Pemula &amp; Orang Tua</h2>
+      <p class="sub">Dirancang agar keluarga di Lampung tidak perlu cemas soal jadwal, fasilitas, atau pendampingan saat di Tanah Suci.</p>
+
+      <div class="val-list">
+        <div class="val-item">
+          <div class="val-ico">🤲</div>
+          <div>
+            <strong>Didampingi Langsung Owner dengan Sepenuh Hati</strong>
+            <p>Bpk. Suyanto &amp; Ibu Hj. Elistin, S.Pd bersama Muthowif berpengalaman hadir langsung mendampingi rombongan—bukan dilepas begitu saja ke vendor.</p>
+          </div>
+        </div>
+        <div class="val-item">
+          <div class="val-ico">✈️</div>
+          <div>
+            <strong>Start Lampung (Bandara Radin Inten II) &amp; Maskapai Nyaman</strong>
+            <p>Terbang bersama maskapai ternama (Emirates / Saudia) dengan pelepasan rapi dari Lampung—memudahkan jamaah pemula dan lansia.</p>
+          </div>
+        </div>
+        <div class="val-item">
+          <div class="val-ico">🕌</div>
+          <div>
+            <strong>Hotel Dekat Masjid + Bonus Al Romansiah &amp; Albaik</strong>
+            <p>Fasilitas hotel transparan sejak awal (Ajwad Ajyad ±500m, Riyad Zahra ±300m sesuai paket) plus kebersamaan kuliner favorit di Tanah Suci.</p>
+          </div>
+        </div>
+        <div class="val-item">
+          <div class="val-ico">📍</div>
+          <div>
+            <strong>Kantor Fisik Jelas &amp; Transparan Sesuai Akad</strong>
+            <p>Bisa datang langsung silaturahmi ke kantor di Perum Griya Madu Permata Blok Diamond No. 7, Kedamaian, Bandar Lampung untuk cek rincian akad &amp; legalitas resmi PT/PPIU.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-box">
+        “Pelayanan bukan cuma amanah tapi pakai hati, kerasa tulusnya owner mendampingi jamaah.”
+        <span>— Kesan Jamaah Keberangkatan Aljannah Tour</span>
+      </div>
+    </section>
+
+    <!-- 3 PAKET RESMI START LAMPUNG -->
+    <section class="card" id="paket-umrah">
+      <div class="card-kicker">Pilihan Paket Start Lampung</div>
+      <h2>Paket Umrah Resmi Aljannah Tour</h2>
+      <p class="sub">Tap tombol pada paket yang diminati untuk langsung mengisi form konsultasi di bawah.</p>
+
+      <div class="pkg-list">
+        <!-- Paket 1 -->
+        <article class="pkg featured">
+          <div class="pkg-top">
+            <div>
+              <span class="pkg-badge">Paling Diminati · Start Lampung</span>
+              <h3>Umrah Januari 2027</h3>
+            </div>
+            <div class="pkg-price">
+              <strong>Rp31,5 Jt</strong>
+              <span>hemat istimewa</span>
+            </div>
+          </div>
+          <div class="pkg-specs">
+            <span class="spec-chip">✈️ Emirates</span>
+            <span class="spec-chip">🏨 Ajwad Ajyad ±500m</span>
+            <span class="spec-chip">🏨 Riyad Zahra ±300m</span>
+            <span class="spec-chip">🍽️ Bonus Al Romansiah &amp; Albaik</span>
+          </div>
+          <button type="button" class="pkg-cta" onclick="pilihPaket('Umrah Januari 2027 (Rp31,5 Jt)')">
+            Pilih Paket Januari 2027 →
+          </button>
+        </article>
+
+        <!-- Paket 2 -->
+        <article class="pkg">
+          <div class="pkg-top">
+            <div>
+              <span class="pkg-badge">Promo Diskon Rp1 Juta</span>
+              <h3>Umrah Awal Ramadhan</h3>
+            </div>
+            <div class="pkg-price">
+              <strong>Rp33,9 Jt</strong>
+              <span>disc Rp1 Jt</span>
+            </div>
+          </div>
+          <div class="pkg-specs">
+            <span class="spec-chip">🌙 Suasana Awal Ramadhan</span>
+            <span class="spec-chip">🛫 Start Lampung</span>
+            <span class="spec-chip">🍽️ Bonus Al Romansiah &amp; Albaik</span>
+          </div>
+          <button type="button" class="pkg-cta" onclick="pilihPaket('Umrah Awal Ramadhan (Rp33,9 Jt)')">
+            Pilih Paket Awal Ramadhan →
+          </button>
+        </article>
+
+        <!-- Paket 3 -->
+        <article class="pkg">
+          <div class="pkg-top">
+            <div>
+              <span class="pkg-badge">Favorit Keluarga + Thaif</span>
+              <h3>Umrah Libur Sekolah + Thaif</h3>
+            </div>
+            <div class="pkg-price">
+              <strong>Rp34,5 Jt</strong>
+              <span>+ city tour Thaif</span>
+            </div>
+          </div>
+          <div class="pkg-specs">
+            <span class="spec-chip">✈️ Saudia Airlines</span>
+            <span class="spec-chip">⛰️ City Tour Thaif</span>
+            <span class="spec-chip">🛫 Start Lampung</span>
+            <span class="spec-chip">🍽️ Bonus Al Romansiah &amp; Albaik</span>
+          </div>
+          <button type="button" class="pkg-cta" onclick="pilihPaket('Umrah Libur Sekolah + Thaif (Rp34,5 Jt)')">
+            Pilih Paket Libur Sekolah + Thaif →
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- FORM SINGKAT QUALIFIED QUESTION -->
+    <section class="card form-card" id="form-konsultasi">
+      <div class="card-kicker">Konsultasi Singkat · 20 Detik</div>
+      <h2>Cek Kecocokan Paket &amp; Jadwal Keberangkatan</h2>
+      <p class="sub">Isi 4 pertanyaan singkat di bawah agar admin Aljannah Tour bisa langsung memberi info paling pas tanpa berputar-putar.</p>
+
+      <div id="formErr" class="form-err">Mohon lengkapi nama, domisili, dan pilihan rencana keberangkatan dulu ya.</div>
+
+      <form id="qualForm" onsubmit="kirimWA(event)">
+        <div class="q-group">
+          <div class="inp-grid">
+            <div>
+              <label class="q-label" for="nama">1. Nama Lengkap <span>*</span></label>
+              <input id="nama" class="inp" type="text" placeholder="Contoh: Ibu Rina / Pak Budi" required />
+            </div>
+            <div>
+              <label class="q-label" for="domisili">Domisili (Kota/Kec.) <span>*</span></label>
+              <input id="domisili" class="inp" type="text" placeholder="Contoh: Kedamaian / Metro" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label class="q-label">2. Rencana berangkat untuk siapa? <span>*</span></label>
+          <div class="pill-grid" data-field="siapa">
+            <button type="button" class="opt-btn active" data-val="Sendiri (1 orang)">Sendiri<small>1 calon jamaah</small></button>
+            <button type="button" class="opt-btn" data-val="Suami & Istri (2 orang)">Suami &amp; Istri<small>2 calon jamaah</small></button>
+            <button type="button" class="opt-btn" data-val="Memberangkatkan Orang Tua">Berangkatkan Orang Tua<small>Butuh pendampingan nyaman</small></button>
+            <button type="button" class="opt-btn" data-val="Sekeluarga (3 orang atau lebih)">Sekeluarga (3+ org)<small>Rombongan keluarga</small></button>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label class="q-label">3. Paket atau waktu berangkat yang diminati? <span>*</span></label>
+          <div class="pill-grid one" data-field="paket">
+            <button type="button" class="opt-btn active" data-val="Umrah Januari 2027 (Rp31,5 Jt)">Umrah Januari 2027 — Rp31,5 Jt<small>Emirates · Start Lampung</small></button>
+            <button type="button" class="opt-btn" data-val="Umrah Awal Ramadhan (Rp33,9 Jt)">Umrah Awal Ramadhan — Rp33,9 Jt<small>Promo diskon Rp1 Juta</small></button>
+            <button type="button" class="opt-btn" data-val="Umrah Libur Sekolah + Thaif (Rp34,5 Jt)">Umrah Libur Sekolah + Thaif — Rp34,5 Jt<small>Saudia · Cocok bersama keluarga</small></button>
+            <button type="button" class="opt-btn" data-val="Masih Menabung / Rencana 3–6 Bulan Lagi">Masih Menabung / Rencana 3–6 Bulan Lagi<small>Minta info rincian biaya &amp; jadwal berikutnya</small></button>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label class="q-label">4. Kondisi &amp; langkah yang paling pas saat ini? <span>*</span></label>
+          <div class="pill-grid" data-field="tahap">
+            <button type="button" class="opt-btn active" data-val="Ingin Visit Kantor Kedamaian Dulu">Visit Kantor Dulu<small>Silaturahmi &amp; tanya langsung</small></button>
+            <button type="button" class="opt-btn" data-val="Siap Konsultasi Serius & Rencana DP">Siap Konsultasi &amp; DP<small>Cek sisa kursi &amp; syarat</small></button>
+            <button type="button" class="opt-btn" data-val="Masih Diskusi dengan Pasangan / Keluarga">Diskusi Keluarga Dulu<small>Minta brosur &amp; rincian akad</small></button>
+            <button type="button" class="opt-btn" data-val="Sedang Menabung — Minta Info Berkala">Sedang Menabung<small>Simpan kontak &amp; info berkala</small></button>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label class="q-label" for="catatan">5. Status paspor / catatan khusus <span style="color: var(--muted); font-weight: 500;">(opsional)</span></label>
+          <input id="catatan" class="inp" type="text" placeholder="Misal: belum ada paspor / bawa ibu lansia / tanya kamar Double" />
+        </div>
+
+        <button type="submit" class="submit-btn">
+          <span>💬 Kirim ke WhatsApp Admin Aljannah Tour</span>
+        </button>
+
+        <div class="sub-actions">
+          <button type="button" class="sec-btn" onclick="salinRingkasanKeluarga()">📋 Salin Info buat Keluarga</button>
+          <button type="button" class="sec-btn" onclick="salinPesanWA()">📄 Salin Teks Formulir</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 5 PASTI AKAD (Sangat Penting Saat Follow-Up & Diskusi Keluarga) -->
+    <section class="card">
+      <div class="card-kicker">Panduan Tenang Sebelum Daftar</div>
+      <h2>5 Hal yang Bisa Dicek Terbuka Bersama Aljannah Tour</h2>
+      <p class="sub">Karena umrah adalah keputusan besar bersama keluarga, kami selalu terbuka menjelaskan lima hal ini sebelum DP:</p>
+      <div class="akad-list">
+        <div class="akad-row"><span class="akad-num">1</span><div><b>Legalitas Resmi &amp; Nama PT</b> — Bisa ditanyakan dan dicek langsung bersama admin maupun saat silaturahmi ke kantor Kedamaian.</div></div>
+        <div class="akad-row"><span class="akad-num">2</span><div><b>Kepastian Maskapai &amp; Jadwal Start Lampung</b> — Rincian penerbangan Emirates / Saudia dijelaskan transparan sejak awal.</div></div>
+        <div class="akad-row"><span class="akad-num">3</span><div><b>Nama &amp; Jarak Hotel Tertulis</b> — Bukan sekadar "setaraf", nama hotel dan jaraknya ke masjid disampaikan jelas sesuai paket.</div></div>
+        <div class="akad-row"><span class="akad-num">4</span><div><b>Rincian Include &amp; Exclude Sesuai Akad</b> — Jelas mana yang sudah termasuk (termasuk bonus Al Romansiah &amp; Albaik) dan mana di luar paket (paspor/vaksin/keperluan pribadi).</div></div>
+        <div class="akad-row"><span class="akad-num">5</span><div><b>Pendampingan Langsung Owner &amp; Muthowif</b> — Jamaah tahu siapa yang mendampingi sejak manasik di Lampung hingga pulang kembali.</div></div>
+      </div>
+    </section>
+
+    <!-- FAQ SINGKAT PEMULA -->
+    <section class="card">
+      <div class="card-kicker">Pertanyaan yang Sering Ditanyakan</div>
+      <h2>FAQ Umrah Pertama Kali</h2>
+
+      <details class="faq" open>
+        <summary>Apa bedanya kamar Quad, Triple, dan Double?</summary>
+        <p><b>Quad</b> adalah kamar ber-4 (paling hemat), <b>Triple</b> ber-3, dan <b>Double</b> ber-2 (cocok untuk suami-istri atau menemani orang tua agar lebih privat). Admin kami siap menghitungkan selisihnya sesuai paket.</p>
+      </details>
+      <details class="faq">
+        <summary>Kalau bawa orang tua sepuh / baru pertama kali umrah, apakah aman?</summary>
+        <p>InsyaAllah lebih tenang karena rombongan didampingi langsung oleh Owner &amp; Muthowif, start dari Lampung, dan dapat dikoordinasikan kebutuhan khusus (misalnya kursi roda atau pemilihan kamar) sejak sebelum berangkat.</p>
+      </details>
+      <details class="faq">
+        <summary>Belum punya paspor atau dana masih proses menabung, boleh tanya dulu?</summary>
+        <p>Tentu boleh sekali. Silakan pilih opsi <i>"Sedang Menabung"</i> di form atas—tim kami bisa bantu rincikan estimasi biaya dan informasi jadwal berikutnya tanpa paksaan.</p>
+      </details>
+      <details class="faq">
+        <summary>Boleh datang langsung ke kantor untuk silaturahmi &amp; tanya-tanya?</summary>
+        <p>Sangat dipersilakan. Kantor Aljannah Tour berada di <b>Perum Griya Madu Permata Blok Diamond No. 7, Kedamaian, Bandar Lampung</b>. Klik tombol jadwal visit kantor di bawah agar kami siapkan waktu menyambut Bapak/Ibu.</p>
+      </details>
+    </section>
+
+    <!-- ALAMAT KANTOR & KONTAK -->
+    <section class="office-box">
+      <strong>Kantor Aljannah Tour &amp; Travel · Bandar Lampung</strong>
+      <p>
+        Perum Griya Madu Permata Blok Diamond No. 7, Kedamaian, Bandar Lampung<br />
+        WhatsApp Resmi: <b>0811-8898-880</b> · Instagram &amp; Threads: <b>@aljannahtour</b>
+      </p>
+      <div class="office-btns">
+        <button type="button" class="office-btn gold" onclick="pilihVisitKantor()">📍 Jadwalkan Visit Kantor</button>
+        <a class="office-btn line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Perum+Griya+Madu+Permata+Blok+Diamond+No+7+Kedamaian+Bandar+Lampung">🗺️ Buka Google Maps</a>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <div>© 2026–2027 Aljannah Tour &amp; Travel · Umrah Hemat Istimewa Start Lampung</div>
+      <div class="src-badge" id="srcIndicator">Sumber: IG-BIO</div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast">Berhasil disalin</div>
+
+  <script>
+    const WA_NUMBER = "628118898880";
+
+    // Ambil parameter ?src= dan ?mode= dari URL untuk pelacakan CRM & mode Follow-Up
+    const params = new URLSearchParams(window.location.search);
+    const rawSrc = (params.get("src") || "IG-BIO").toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+    const SOURCE_CODE = rawSrc || "IG-BIO";
+    const IS_FU = (params.get("mode") || "").toLowerCase() === "fu" || SOURCE_CODE.startsWith("FU");
+
+    document.getElementById("srcIndicator").textContent = "Kode Sumber: " + SOURCE_CODE;
+    if (IS_FU) {
+      document.getElementById("fuBanner").classList.add("show");
+    }
+
+    // State jawaban form
+    const state = {
+      siapa: "Sendiri (1 orang)",
+      paket: "Umrah Januari 2027 (Rp31,5 Jt)",
+      tahap: "Ingin Visit Kantor Kedamaian Dulu"
+    };
+
+    // Handler pill buttons
+    document.querySelectorAll(".pill-grid").forEach((group) => {
+      const field = group.getAttribute("data-field");
+      group.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          group.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state[field] = btn.getAttribute("data-val");
+        });
+      });
+    });
+
+    function setPillValue(field, val) {
+      const group = document.querySelector(`.pill-grid[data-field="${field}"]`);
+      if (!group) return;
+      group.querySelectorAll(".opt-btn").forEach((b) => {
+        const match = b.getAttribute("data-val") === val;
+        b.classList.toggle("active", match);
+        if (match) state[field] = val;
+      });
+    }
+
+    function pilihPaket(namaPaket) {
+      setPillValue("paket", namaPaket);
+      document.getElementById("form-konsultasi").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("nama").focus(), 450);
+    }
+
+    function pilihVisitKantor() {
+      setPillValue("tahap", "Ingin Visit Kantor Kedamaian Dulu");
+      document.getElementById("form-konsultasi").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("nama").focus(), 450);
+    }
+
+    function susunPesanWA() {
+      const nama = document.getElementById("nama").value.trim();
+      const domisili = document.getElementById("domisili").value.trim();
+      const catatan = document.getElementById("catatan").value.trim();
+
+      const lines = [
+        "Assalamu'alaikum Admin Aljannah Tour,",
+        `Saya *${nama || "[Nama]"}* dari *${domisili || "[Domisili]"}*.`,
+        "",
+        "Berikut data konsultasi singkat saya:",
+        `• Rencana berangkat: ${state.siapa}`,
+        `• Minat paket/waktu: ${state.paket}`,
+        `• Langkah saat ini: ${state.tahap}`
+      ];
+      if (catatan) {
+        lines.push(`• Catatan/pertanyaan: ${catatan}`);
+      }
+      lines.push("", `Mohon dibantu info rincian akad & jadwalnya ya. [Kode: ${SOURCE_CODE}]`);
+      return lines.join("\n");
+    }
+
+    function kirimWA(e) {
+      e.preventDefault();
+      const nama = document.getElementById("nama").value.trim();
+      const domisili = document.getElementById("domisili").value.trim();
+      const errEl = document.getElementById("formErr");
+
+      if (!nama || !domisili) {
+        errEl.classList.add("show");
+        return;
+      }
+      errEl.classList.remove("show");
+
+      const text = susunPesanWA();
+      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function salinTeks(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => showToast("Silakan salin manual"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(okMsg);
+      }
+    }
+
+    function salinPesanWA() {
+      salinTeks(susunPesanWA(), "Teks formulir berhasil disalin");
+    }
+
+    function salinRingkasanKeluarga() {
+      const ringkasan = [
+        "Ringkasan Info Umrah — Aljannah Tour & Travel (Start Lampung)",
+        "• Didampingi langsung Owner (Bpk. Suyanto & Ibu Hj. Elistin, S.Pd) & Muthowif",
+        "• Paket Januari 2027: Rp31,5 Jt (Emirates, Ajwad Ajyad ±500m, Riyad Zahra ±300m)",
+        "• Paket Awal Ramadhan: Rp33,9 Jt (Diskon Rp1 Jt)",
+        "• Paket Libur Sekolah + Thaif: Rp34,5 Jt (Saudia + City Tour Thaif)",
+        "• Bonus Al Romansiah & Albaik sesuai paket",
+        "• Kantor Bandar Lampung: Perum Griya Madu Permata Blok Diamond No. 7, Kedamaian",
+        "• WA Admin: 0811-8898-880"
+      ].join("\n");
+      salinTeks(ringkasan, "Ringkasan untuk diskusi keluarga disalin");
+    }
+  </script>
+</body>
+</html>
